@@ -1,6 +1,12 @@
 const express = require("express")
+const swaggerUI = require("swagger-ui-express");
+const fs = require("fs")
 const app = express();
 app.use(express.json())
+
+const swaggerDocument = JSON.parse(fs.readFileSync("./openapi.json", "utf8"));
+
+app.use("/docs", swaggerUI.serve, swaggerUI.setup(swaggerDocument));
 
 const tasks = [
     {

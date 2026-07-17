@@ -1,8 +1,20 @@
 const express = require("express")
 const app = express();
-app.get("/",(req,res)=>{
-    res.send("Hello world")
-})
+
+app.get("/", (req, res) => {
+    res.json({
+        name: "Task API",
+        version: "1.0",
+        endpoints: ["/tasks"]
+    });
+});
+
+app.get("/health", (req, res) => {
+    res.json({
+        status: "ok"
+    });
+});
+
 app.listen(5000,()=>{
     console.log("server Running");
     

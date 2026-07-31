@@ -2,6 +2,7 @@ const express = require("express")
 const swaggerUI = require("swagger-ui-express");
 const fs = require("fs")
 const app = express();
+const db = require("./database");
 app.use(express.json())
 
 const swaggerDocument = JSON.parse(fs.readFileSync("./openapi.json", "utf8"));
@@ -65,9 +66,11 @@ app.post("/tasks",(req,res)=>{
             error : "Title is Blank"
         })
     }
+
+    const maxId = Math.max(...tasks.map(task => task.id));
     
     const newTask = {
-    id : tasks.length + 1,
+    id :  maxId + 1,
     title,
     done : false
     }

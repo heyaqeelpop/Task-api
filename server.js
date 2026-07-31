@@ -9,6 +9,7 @@ const swaggerDocument = JSON.parse(fs.readFileSync("./openapi.json", "utf8"));
 
 app.use("/docs", swaggerUI.serve, swaggerUI.setup(swaggerDocument));
 
+
 const tasks = [
     {
         id: 1,
@@ -28,7 +29,6 @@ const tasks = [
 ];
 
 
-
 app.get("/", (req, res) => {
     res.json({
         name: "Task API",
@@ -44,12 +44,13 @@ app.get("/health", (req, res) => {
 });
 
 app.get("/tasks", (req, res) => {
+    const tasks = db.prepare("select * from tasks").all();
     res.json(tasks);
 });
 
 app.get("/tasks/:id", (req, res) => {
     const id = parseInt(req.params.id);
-    const task = tasks.find(task=>task.id===id);
+    const task = db.prepare("select * from tasks where id = ?").get(id);
     if(!task){
         return res.status(404).json({
             error : `Task ${id} not found`

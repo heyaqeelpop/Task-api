@@ -68,16 +68,13 @@ app.post("/tasks",(req,res)=>{
         })
     }
 
-    const maxId = Math.max(...tasks.map(task => task.id));
-    
-    const newTask = {
-    id :  maxId + 1,
-    title,
-    done : false
-    }
 
-    tasks.push(newTask)
-    res.status(201).json(newTask)
+    const insert = db.prepare("insert into tasks (title,done) values (?,?)");
+    const result = insert.run(title,0);
+    //.run returns an object {changes,lastInsertRowid}
+
+    const newTask = db.prepare("select * from tasks where id = ?").get(result.lastInsertRowid);
+    res.status(201).json(newTask);
 })
 
 app.put("/tasks/:id",(req,res)=>{

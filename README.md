@@ -168,22 +168,18 @@ Task-api/
 ---
 
 ## Database Screenshot
-
-Add a screenshot of your SQLite database viewer here.
-
-Example:
+SQLite database viewer
 
 ```markdown
-![Database Screenshot](images/database.png)
+![Database Screenshot](images/db.png)
 ```
 
 ---
 
 ## Swagger Screenshot
 
-Add a screenshot of Swagger UI here.
+ Swagger UI .
 
-Example:
 
 ```markdown
 ![Swagger UI](images/swagger.png)

@@ -10,24 +10,6 @@ const swaggerDocument = JSON.parse(fs.readFileSync("./openapi.json", "utf8"));
 app.use("/docs", swaggerUI.serve, swaggerUI.setup(swaggerDocument));
 
 
-const tasks = [
-    {
-        id: 1,
-        title: "Learn Express",
-        done: false
-    },
-    {
-        id: 2,
-        title: "Build CRUD API",
-        done: false
-    },
-    {
-        id: 3,
-        title: "Complete Assignment",
-        done: true
-    }
-];
-
 
 app.get("/", (req, res) => {
     res.json({
@@ -79,35 +61,33 @@ app.post("/tasks",(req,res)=>{
 
 app.put("/tasks/:id",(req,res)=>{
    const id = parseInt(req.params.id);
-   const task = tasks.find(task=> task.id===id);
+   const task = db.prepare("select * from tasks where id = ?").get(id);
    if(!task){
-    return res.status(404).json({error : `Task {id} not found`})
+    return res.status(404).json({error : `Task ${id} not found`})
    }
    const {title,done} = req.body;
-   if(title!==undefined){
-    if(title.trim()===""){
+   if(title!==undefined && title.trim()===""){
         return res.status(400).json({error : "Empty Title"})
-    }
-    task.title=title
    }
-   if(done!=undefined){
-     task.done=done
-   }
-
-   res.json(task)
+    
+    // task.title=title
+    db.prepare("update tasks set title = ? , done = ? where id = ?").run(title ?? task.title,done ?? task.done,id);
+    const updatedTask = db.prepare("select * from tasks where id = ?").get(id);
+    res.json(updatedTask);
+    
 })
 
 
 app.delete("/tasks/:id",(req,res)=>{
-    const id = parseInt(req.params.id)
-    const index = tasks.findIndex(task=>task.id===id)
-    if(index===-1){
+    const id = parseInt(req.params.id);
+    const task = db.prepare("select * from tasks where id = ?").get(id);
+    if(!task){
         return res.status(404).json({
-            error : `Task {id} not found`
+            error : `Task ${id} not found`
         })
     }
-    tasks.splice(index,1);
-    res.status(204).send();
+   const deleteTask = db.prepare("delete from tasks where id = ?").run(id);
+   res.status(204).send();
 
 })
 

@@ -1,6 +1,6 @@
-# Task API
+# Task API with SQLite
 
-A simple CRUD (Create, Read, Update, Delete) REST API built using **Node.js** and **Express.js**. This project stores tasks in memory (no database) and includes interactive API documentation using **Swagger UI**.
+A simple RESTful CRUD (Create, Read, Update, Delete) API built using **Node.js**, **Express.js**, and **SQLite**. This project demonstrates how to build a backend API that stores tasks permanently using a SQLite database.
 
 ---
 
@@ -9,11 +9,11 @@ A simple CRUD (Create, Read, Update, Delete) REST API built using **Node.js** an
 - Create a new task
 - Get all tasks
 - Get a task by ID
-- Update a task
+- Update an existing task
 - Delete a task
 - Input validation
-- Proper HTTP status codes
-- Swagger UI documentation
+- Persistent data storage using SQLite
+- API documentation with Swagger UI
 
 ---
 
@@ -21,46 +21,74 @@ A simple CRUD (Create, Read, Update, Delete) REST API built using **Node.js** an
 
 - Node.js
 - Express.js
+- SQLite
+- better-sqlite3
 - Swagger UI Express
-- JavaScript
+- Nodemon
+
+---
+
+## Why SQLite?
+
+SQLite was chosen because it is lightweight, requires no separate database server, and stores all data in a single database file (`tasks.db`). It is ideal for learning backend development and small applications.
+
+---
+
+## Database
+
+The database file is automatically created when the application starts.
+
+```
+tasks.db
+```
+
+The application also:
+
+- Creates the `tasks` table automatically if it doesn't exist.
+- Inserts three sample tasks only on the first run.
+- Preserves all data even after restarting the server.
 
 ---
 
 ## Installation
 
-1. Clone the repository:
+Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/task-api.git
+git clone https://github.com/heyaqeelpop/Task-api.git
 ```
 
-2. Open the project folder:
+Navigate to the project directory:
 
 ```bash
-cd task-api
+cd Task-api
 ```
 
-3. Install dependencies:
+Install all dependencies:
 
 ```bash
 npm install
 ```
 
-4. Start the server:
-
-```bash
-node server.js
-```
-
 ---
 
-## Server
+## Running the Project
 
-Runs on:
+Start the development server using Nodemon:
+
+```bash
+npm run dev
+```
+
+Nodemon automatically restarts the server whenever you save changes.
+
+The server runs on:
 
 ```
 http://localhost:5000
 ```
+
+> **Note:** If your application uses a different port (for example, **3000**), replace `5000` with your port number.
 
 ---
 
@@ -72,87 +100,90 @@ Open your browser and visit:
 http://localhost:5000/docs
 ```
 
-You can test all CRUD endpoints directly from Swagger UI.
+Swagger UI provides interactive documentation for all API endpoints.
 
 ---
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | `/` | API information |
-| GET | `/health` | Server health check |
+|--------|----------|-------------|
+| GET | `/` | API Information |
+| GET | `/health` | Server Health Check |
 | GET | `/tasks` | Get all tasks |
-| GET | `/tasks/:id` | Get task by ID |
+| GET | `/tasks/:id` | Get a single task |
 | POST | `/tasks` | Create a new task |
-| PUT | `/tasks/:id` | Update a task |
+| PUT | `/tasks/:id` | Update an existing task |
 | DELETE | `/tasks/:id` | Delete a task |
 
 ---
 
-## Example Request
+## Example API Request
 
 ### Create a Task
 
 ```bash
-curl -i -X POST http://localhost:5000/tasks \
+curl -X POST http://localhost:5000/tasks \
 -H "Content-Type: application/json" \
--d "{\"title\":\"Buy milk\"}"
+-d "{\"title\":\"Buy Milk\"}"
 ```
 
 ### Example Response
 
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-
+```json
 {
-  "id": 4,
-  "title": "Buy milk",
-  "done": false
+    "id": 4,
+    "title": "Buy Milk",
+    "done": 0
 }
 ```
 
 ---
 
-## HTTP Status Codes
+## Example SQL Query
 
-| Status Code | Meaning |
-|-------------|---------|
-| 200 | Success |
-| 201 | Task Created |
-| 204 | Task Deleted |
-| 400 | Invalid Request |
-| 404 | Task Not Found |
+```sql
+SELECT * FROM tasks;
+```
+
+This query retrieves every task stored in the database.
 
 ---
 
 ## Project Structure
 
 ```
-task-api/
-│── node_modules/
+Task-api/
+│── tasks.db
+│── database.js
 │── server.js
 │── openapi.json
 │── package.json
 │── package-lock.json
-│── .gitignore
 │── README.md
+│── .gitignore
+│── node_modules/
 ```
 
 ---
 
-## Swagger UI Screenshot
+## Database Screenshot
 
-Add your Swagger screenshot here.
+Add a screenshot of your SQLite database viewer here.
 
 Example:
 
-```
-images/swagger.png
+```markdown
+![Database Screenshot](images/database.png)
 ```
 
-Then display it using:
+---
+
+## Swagger Screenshot
+
+Add a screenshot of Swagger UI here.
+
+Example:
 
 ```markdown
 ![Swagger UI](images/swagger.png)
@@ -160,10 +191,25 @@ Then display it using:
 
 ---
 
+## HTTP Status Codes
+
+| Status Code | Description |
+|-------------|-------------|
+| 200 | OK |
+| 201 | Created |
+| 204 | No Content |
+| 400 | Bad Request |
+| 404 | Not Found |
+
+---
+
 ## Notes
 
-- This project uses **in-memory storage**, so tasks are lost whenever the server restarts.
-- No database is used, as required by the assignment.
+- Data is stored permanently in the SQLite database.
+- The database is automatically created if it does not exist.
+- The `tasks` table is automatically created if missing.
+- Three sample tasks are inserted only on the first run.
+- The API remains the same even though the storage changed from an in-memory array to SQLite.
 
 ---
 
@@ -171,4 +217,4 @@ Then display it using:
 
 **Aqeel Ahmed**
 
-Built as part of the Week 2 Backend CRUD API Assignment.
+Backend Development Assignment – Week 3 (SQLite CRUD API)
